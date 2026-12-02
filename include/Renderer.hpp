@@ -47,7 +47,10 @@ private:
 	const Camera &cam;
 	const HittableScene &scene;
 	size_t num_thds;
-	BlockArray2D<std::pair<Color3D, size_t>> float_image;
+	BlockArray2D<double> r;
+	BlockArray2D<double> g;
+	BlockArray2D<double> b;
+	BlockArray2D<uint64_t> count;
 	std::vector<std::thread> threads;
 	std::vector<std::atomic<bool>> row_process_flags;
 	std::atomic<bool> running{true};

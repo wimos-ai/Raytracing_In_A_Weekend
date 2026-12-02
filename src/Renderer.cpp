@@ -77,7 +77,10 @@ Image Renderer::get_image()
 CMARenderer::CMARenderer(size_t num_thds, const Camera &cam, const HittableScene &scene) : cam(cam),
 																						   scene(scene),
 																						   num_thds(num_thds),
-																						   float_image(cam.width(), cam.height()),
+																						   r(cam.width(), cam.height()),
+																						   g(cam.width(), cam.height()),
+																						   b(cam.width(), cam.height()),
+																						   count(cam.width(), cam.height()),
 																						   row_process_flags(cam.height())
 {
 	// Thread access constraints only hold as long as our indexes can't overlap
@@ -104,8 +107,11 @@ void CMARenderer::update_row(size_t row, std::mt19937_64 &rd)
 	for (size_t i = 0; i < cam.width(); i++)
 	{
 		Ray curr_ray = cam.ray_at_pixel(i, row, rd);
-		float_image[i][row].first += RendererCommon::get_ray_color(curr_ray, this->scene, this->DEFAULT_DEPTH, rd);
-		float_image[i][row].second += 1;
+		auto color = RendererCommon::get_ray_color(curr_ray, this->scene, this->DEFAULT_DEPTH, rd);
+		r[i][row] += color.x();
+		g[i][row] += color.y();
+		b[i][row] += color.z();
+		count[i][row] += 1;
 	}
 }
 
@@ -136,11 +142,11 @@ Image CMARenderer::get_image() noexcept
 	// TODO: Get locks
 
 	auto pixels = im.data();
-	auto hsv_colors = this->float_image.data();
 
 	for (size_t i = 0; i < im.data().size(); i++)
 	{
-		pixels[i] = RGB_Pixel::normalize_average(hsv_colors[i].first, hsv_colors[i].second);
+		Color3D color{r.data()[i], g.data()[i], b.data()[i]};
+		pixels[i] = RGB_Pixel::normalize_average(color, count.data()[i]);
 	}
 
 	return im;
