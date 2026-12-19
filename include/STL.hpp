@@ -2,6 +2,8 @@
 #include <vector>
 #include <span>
 
+#include <unsupported/Eigen/BVH>
+
 class STL : public Shape
 {
 public:
@@ -14,7 +16,13 @@ public:
     ~STL() override;
 
 private:
+    using BVH = Eigen::KdBVH<double, 3, const Triangle *>;
+
+    void build_bvh();
+
+private:
     std::vector<Triangle> triangles;
+    BVH bvh;
     Eigen::AlignedBox3d bbox;
     Material *mat;
     std::string name;
