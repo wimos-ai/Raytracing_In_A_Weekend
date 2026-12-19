@@ -98,6 +98,12 @@ HittableScene img_13_shiny_metal()
 	scene.add_shape(std::move(s3));
 	scene.add_shape(std::move(s4));
 
+	scene.take_ownership(std::move(material_ground));
+	scene.take_ownership(std::move(material_center));
+	scene.take_ownership(std::move(material_left));
+	scene.take_ownership(std::move(material_right));
+
+
 	return scene;
 }
 

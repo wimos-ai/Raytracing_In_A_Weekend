@@ -45,6 +45,15 @@ bool Sphere::hit(const Ray &ray, const Interval &ray_interval, HitRecord &rec) c
     return true;
 }
 
+Eigen::AlignedBox3d Sphere::bounding_box() const
+{
+    const Eigen::Vector3d r = Eigen::Vector3d::Constant(this->m_radius);
+
+    return Eigen::AlignedBox3d(
+        this->m_translation - r,
+        this->m_translation + r);
+}
+
 Sphere::~Sphere() {};
 
 bool Triangle::hit(const Ray &ray, const Interval &ray_interval, HitRecord &rec) const
@@ -101,6 +110,16 @@ bool Triangle::hit(const Ray &ray, const Interval &ray_interval, HitRecord &rec)
     rec.material = m_material;
 
     return true; // this ray hits the triangle
+}
+
+Eigen::AlignedBox3d Triangle::bounding_box() const
+{
+    Eigen::AlignedBox3d box;
+    box.extend(m_v0);
+    box.extend(m_v1);
+    box.extend(m_v2);
+
+    return box;
 }
 
 Vec3D Triangle::generate_normal(const Vec3D &v0, const Vec3D &v1, const Vec3D &v2)

@@ -21,6 +21,7 @@ class Shape : public Ownable
 {
 public:
 	virtual bool hit(const Ray &ray, const Interval &ray_interval, HitRecord &rec) const = 0;
+	virtual Eigen::AlignedBox3d bounding_box() const = 0;
 };
 
 class Sphere : public Shape
@@ -29,6 +30,8 @@ public:
 	Sphere(const Vec3D &translation, double radius, const Material *mat);
 
 	virtual bool hit(const Ray &ray, const Interval &ray_interval, HitRecord &rec) const override;
+
+	virtual Eigen::AlignedBox3d bounding_box() const override;
 
 	~Sphere() override;
 
@@ -46,6 +49,8 @@ public:
 	Triangle(const Vec3D &v0, const Vec3D &v1, const Vec3D &v2, const Material *mat);
 
 	virtual bool hit(const Ray &ray, const Interval &ray_interval, HitRecord &rec) const override;
+	
+	virtual Eigen::AlignedBox3d bounding_box() const override;
 
 	~Triangle() override;
 

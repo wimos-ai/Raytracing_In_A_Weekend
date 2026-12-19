@@ -98,6 +98,8 @@ int main(int, char **)
     const int ImHeight = 720;
 
     HittableScene world{final_render()};
+    world.build();
+    
     Camera cam(Vec3D(13, 2, 3), Vec3D(-13, -2, -3), Vec3D(0, -1, 0), 10, ImWidth, ImHeight);
     int num_render_threads = std::max(static_cast<int>(std::thread::hardware_concurrency()) - 2, 1);
     // num_render_threads = 0;

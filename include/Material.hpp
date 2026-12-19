@@ -60,11 +60,11 @@ private:
 class Emissive : public Material
 {
 public:
-    inline explicit Emissive(Color3D color_, float intensity_) : color(color_), intensity(intensity_) {};
+    inline explicit Emissive(Color3D color_, double intensity_) : color(color_), intensity(intensity_) {};
 
     virtual Vec3D emission() const override;
 
 private:
     Color3D color;
-    float intensity;
+    double intensity;
 };
