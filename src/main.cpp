@@ -97,7 +97,7 @@ int main(int, char **)
     const int ImWidth = 1280;
     const int ImHeight = 720;
 
-    HittableScene world{final_render()};
+    HittableScene world{binary_stl_test()};
     world.build();
     
     Camera cam(Vec3D(13, 2, 3), Vec3D(-13, -2, -3), Vec3D(0, -1, 0), 10, ImWidth, ImHeight);

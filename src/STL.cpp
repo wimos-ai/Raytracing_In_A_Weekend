@@ -30,6 +30,10 @@ bool STL::hit(const Ray &ray, const Interval &ray_interval, HitRecord &rec) cons
     }
 
     return false;
+}
+Eigen::AlignedBox3d STL::bounding_box() const
+{
+    return this->bbox;
 };
 
 STL::~STL() {};
